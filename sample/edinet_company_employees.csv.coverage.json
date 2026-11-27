@@ -1,0 +1,24 @@
+{
+  "target_filings": 103,
+  "original_reports": 102,
+  "corrections": 1,
+  "extracted_ok": 101,
+  "missing_values": 2,
+  "parse_failed": 0,
+  "not_fetched": 0,
+  "failures": [
+    {
+      "doc_id": "S100ZJVC",
+      "company_name": "株式会社文教堂グループホールディングス",
+      "reason": "欠損項目: average_annual_salary_jpy,average_age_years,average_length_of_service_years"
+    },
+    {
+      "doc_id": "S100ZJWN",
+      "company_name": "フェスタリアホールディングス株式会社",
+      "reason": "欠損項目: average_annual_salary_jpy,average_age_years,average_length_of_service_years,number_of_employees"
+    }
+  ],
+  "note": "数値は提出会社本体の個別（非連結）値（コンテキスト CurrentYearInstant_NonConsolidatedMember）。",
+  "companies": 102,
+  "company_periods": 102
+}
