@@ -1,0 +1,20 @@
+{
+  "name": "edinet-tools",
+  "version": "0.1.0",
+  "description": "EDINET API v2（金融庁）の書類一覧APIで日別の提出書類メタ情報を取得し、書類種別×提出者区分の提出件数を集計、可視化と通知文を作る。本文・XBRL・PDFの取得は行わない",
+  "datasets_out": [
+    "edinet_filings"
+  ],
+  "track": "money",
+  "whose_decision": "企業分析や取引先の開示モニタリングを行う事業者、M&A・資本政策の動向を追う事業者、投資判断をする層の判断に使う。大量保有報告書・公開買付関係書類・訂正報告書といった書類種別ごとの提出の増減は、個別企業の変化と市場全体の動きの先行シグナルになる。根拠は金融庁の公式開示そのもののメタ情報であり、二次情報ではない。",
+  "money_distance": "中程度。扱うのは全上場企業の開示という「お金が動く場」の公式一次情報だが、このパーツ自体はメタ情報の蓄積と集計までで、収益化は開示モニタリングや企業分析の道具・情報提供としての提供が前提。",
+  "requires_env": [
+    "EDINET_API_KEY"
+  ],
+  "note": "規約判定は白（EDINET利用規約が公共データ利用規約（第1.0版）に準拠し、公式FAQも商用利用のみに着眼した制限はないと明記。詳細は TERMS_JUDGMENT.md）。機械的取得はAPI経由のみ可、短時間の大量アクセスは禁止のため、収集は日次・低頻度に限る。集計・可視化には提出者名（個人名を含みうる）を使わない。",
+  "steps": {
+    "collect": "python3 edinet_collect.py {ax}/data/sources/edinet",
+    "analyze": "python3 edinet_aggregate.py {ax}/data/sources/edinet {ax}/derived/edinet_daily_summary.csv",
+    "report": "python3 edinet_report.py {ax}/derived/edinet_daily_summary.csv {ax}/derived/edinet_report.html {ax}/derived/edinet_notify.txt"
+  }
+}

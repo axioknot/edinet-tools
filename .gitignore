@@ -1,0 +1,6 @@
+__pycache__/
+runs.jsonl
+edinet_daily_summary.csv
+edinet_report.html
+edinet_notify.txt
+data/
