@@ -3,4 +3,10 @@ runs.jsonl
 edinet_daily_summary.csv
 edinet_report.html
 edinet_notify.txt
+edinet_company_employees.csv
+edinet_company_employees.csv.coverage.json
+edinet_bodies_report.html
+edinet_bodies_notify.txt
 data/
+bodies/
+bodies_index.jsonl
